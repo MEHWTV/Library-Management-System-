@@ -5,7 +5,7 @@ A simple C++ console-based Library Management System developed using Object-Orie
 
 The program allows users to add and display books, register library members, borrow books, and return books.
 
-Classes
+**Classes**
 
 - Book: Stores book information and manages borrowing and returning.
 - Member: The base class that stores common member information.
@@ -13,14 +13,14 @@ Classes
 - TeacherMember: A derived class that inherits from Member and represents teacher members.
 - Library: Manages the collection of books and library members.
 
-Class Relationships
+**Class Relationships**
 
 - Base Class: Member
 - Derived Classes: StudentMember and TeacherMember
 - Composition: Library contains Book objects and Member objects.
 - Polymorphism: StudentMember and TeacherMember override the "displayInfo()" function inherited from Member.
 
-Concepts Implemented
+**Concepts Implemented**
 
 - Classes and Objects
 - Encapsulation
