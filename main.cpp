@@ -1,6 +1,7 @@
 
 #include <iostream>
-#include <limits>
+#include <string>
+
 #include "Library.h"
 #include "StudentMember.h"
 #include "TeacherMember.h"
@@ -10,102 +11,89 @@ using namespace std;
 int main() {
 
     Library library;
-    int choice;
+
+    StudentMember student1(101, "Ali");
+    TeacherMember teacher1(102, "Ahmed");
+
+    Member* members[2] = {&student1, &teacher1};
 
     library.addBook(Book(1, "The Hobbit", "Tolkien"));
     library.addBook(Book(2, "1984", "George Orwell"));
 
-    library.addMember(new StudentMember(101, "Ali"));
-    library.addMember(new TeacherMember(102, "Ahmed"));
+    int choice;
 
     do {
         cout << "\n===== LIBRARY MANAGEMENT SYSTEM =====\n";
         cout << "1. Add Book\n";
         cout << "2. Display Books\n";
-        cout << "3. Register Student\n";
-        cout << "4. Register Teacher\n";
-        cout << "5. Display Members\n";
-        cout << "6. Borrow Book\n";
-        cout << "7. Return Book\n";
-        cout << "8. Exit\n";
-        cout << "Choose: ";
+        cout << "3. Display Members\n";
+        cout << "4. Borrow Book\n";
+        cout << "5. Return Book\n";
+        cout << "6. Exit\n";
 
+        cout << "Choose: ";
         cin >> choice;
 
-        try {
-            if (choice == 1) {
-                int id;
-                string title, author;
+        if (choice == 1) {
 
-                cout << "Enter Book ID: ";
-                cin >> id;
+            int id;
+            string title, author;
 
-                cin.ignore(numeric_limits<streamsize>::max(), '\n');
+            cout << "Enter Book ID: ";
+            cin >> id;
 
-                cout << "Enter Title: ";
-                getline(cin, title);
+            
 
-                cout << "Enter Author: ";
-                getline(cin, author);
+            cout << "Enter Title: ";
+            getline(cin, title);
 
-                library.addBook(Book(id, title, author));
-            }
+            cout << "Enter Author: ";
+            getline(cin, author);
 
-            else if (choice == 2) {
-                library.displayBooks();
-            }
-
-            else if (choice == 3 || choice == 4) {
-                int id;
-                string name;
-
-                cout << "Enter Member ID: ";
-                cin >> id;
-
-                cin.ignore(numeric_limits<streamsize>::max(), '\n');
-
-                cout << "Enter Name: ";
-                getline(cin, name);
-
-                if (choice == 3)
-                    library.addMember(new StudentMember(id, name));
-                else
-                    library.addMember(new TeacherMember(id, name));
-            }
-
-            else if (choice == 5) {
-                library.displayMembers();
-            }
-
-            else if (choice == 6) {
-                int id;
-                cout << "Enter Book ID: ";
-                cin >> id;
-
-                library.borrowBook(id);
-            }
-
-            else if (choice == 7) {
-                int id;
-                cout << "Enter Book ID: ";
-                cin >> id;
-
-                library.returnBook(id);
-            }
-
-            else if (choice == 8) {
-                cout << "Goodbye!\n";
-            }
-
-            else {
-                cout << "Invalid choice!\n";
-            }
-        }
-        catch (const exception& e) {
-            cout << "Error: " << e.what() << endl;
+            library.addBook(Book(id, title, author));
         }
 
-    } while (choice != 8);
+        else if (choice == 2) {
+            library.displayBooks();
+        }
+
+        else if (choice == 3) {
+
+            for (int i = 0; i < 2; i++) {
+                members[i]->displayInfo();
+                cout << "-------------------" << endl;
+            }
+        }
+
+        else if (choice == 4) {
+
+            int id;
+
+            cout << "Enter Book ID: ";
+            cin >> id;
+
+            library.borrowBook(id);
+        }
+
+        else if (choice == 5) {
+
+            int id;
+
+            cout << "Enter Book ID: ";
+            cin >> id;
+
+            library.returnBook(id);
+        }
+
+        else if (choice == 6) {
+            cout << "Goodbye!" << endl;
+        }
+
+        else {
+            cout << "Invalid choice!" << endl;
+        }
+
+    } while (choice != 6);
 
     return 0;
 }
