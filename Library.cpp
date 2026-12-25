@@ -1,42 +1,19 @@
 
 #include "Library.h"
-#include <stdexcept>
-
-Library::~Library() {
-    for (Member* member : members) {
-        delete member;
-    }
-}
 
 void Library::addBook(const Book& book) {
     books.push_back(book);
     cout << "Book added successfully!" << endl;
 }
 
-void Library::addMember(Member* member) {
-    members.push_back(member);
-    cout << "Member registered successfully!" << endl;
-}
-
 void Library::displayBooks() const {
-    if (books.empty()) {
+    if (books.size() == 0) {
         cout << "No books available." << endl;
         return;
     }
 
     for (const Book& book : books) {
         book.displayBook();
-    }
-}
-
-void Library::displayMembers() const {
-    if (members.empty()) {
-        cout << "No members registered." << endl;
-        return;
-    }
-
-    for (Member* member : members) {
-        member->displayInfo();
         cout << "-------------------" << endl;
     }
 }
@@ -44,31 +21,37 @@ void Library::displayMembers() const {
 void Library::borrowBook(int bookId) {
     for (Book& book : books) {
         if (book.getId() == bookId) {
-            if (!book.isAvailable()) {
-                throw runtime_error("Book is already borrowed!");
+
+            if (book.isAvailable()) {
+                book.borrowBook();
+                cout << "Book borrowed successfully!" << endl;
+            }
+            else {
+                cout << "Book is already borrowed!" << endl;
             }
 
-            book.borrowBook();
-            cout << "Book borrowed successfully!" << endl;
             return;
         }
     }
 
-    throw runtime_error("Book not found!");
+    cout << "Book not found!" << endl;
 }
 
 void Library::returnBook(int bookId) {
     for (Book& book : books) {
         if (book.getId() == bookId) {
-            if (book.isAvailable()) {
-                throw runtime_error("Book is not borrowed!");
+
+            if (!book.isAvailable()) {
+                book.returnBook();
+                cout << "Book returned successfully!" << endl;
+            }
+            else {
+                cout << "Book is not borrowed!" << endl;
             }
 
-            book.returnBook();
-            cout << "Book returned successfully!" << endl;
             return;
         }
     }
 
-    throw runtime_error("Book not found!");
+    cout << "Book not found!" << endl;
 }
