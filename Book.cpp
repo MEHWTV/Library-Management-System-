@@ -12,10 +12,6 @@ int Book::getId() const {
     return id;
 }
 
-string Book::getTitle() const {
-    return title;
-}
-
 bool Book::isAvailable() const {
     return available;
 }
@@ -32,8 +28,8 @@ void Book::displayBook() const {
     cout << "ID: " << id << endl;
     cout << "Title: " << title << endl;
     cout << "Author: " << author << endl;
+
     cout << "Status: "
          << (available ? "Available" : "Borrowed")
          << endl;
-    cout << "-------------------" << endl;
 }
