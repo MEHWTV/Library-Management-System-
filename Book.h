@@ -17,7 +17,6 @@ public:
     Book(int id, string title, string author);
 
     int getId() const;
-    string getTitle() const;
     bool isAvailable() const;
 
     void borrowBook();
