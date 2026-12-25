@@ -14,11 +14,7 @@ private:
 public:
     Member(int id, string name);
 
-    int getId() const;
-    string getName() const;
-
     virtual void displayInfo() const;
-    virtual ~Member() {}
 };
 
 #endif
