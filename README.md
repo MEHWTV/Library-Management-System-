@@ -28,5 +28,4 @@ The program allows users to add and display books, register library members, bor
 - Inheritance
 - Polymorphism
 - Composition
-- STL (Standard Template Library)
-- Good Class Design
+- STL
